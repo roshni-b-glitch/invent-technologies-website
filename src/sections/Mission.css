@@ -1,0 +1,151 @@
+/* src/sections/Mission.css */
+
+.mission {
+  padding: 100px 0;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.mission__accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), transparent 60%);
+}
+
+.mission::after {
+  content: '';
+  position: absolute;
+  right: -120px; top: -80px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,96,44,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Hero text */
+.mission__hero {
+  max-width: 720px;
+  margin-bottom: 64px;
+}
+
+.mission__hero .section-label { /* already defined globally – inherit */ }
+
+.mission__title {
+  color: var(--white) !important;
+  margin-top: 8px;
+}
+
+.mission__highlight {
+  color: var(--orange);
+}
+
+.mission__hero .section-sub {
+  color: rgba(255,255,255,0.6);
+  max-width: 620px;
+}
+
+/* Pillars */
+.mission__pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.mission__pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.mission__pillar:hover {
+  background: rgba(232,96,44,0.07);
+  border-color: rgba(232,96,44,0.25);
+  transform: translateY(-3px);
+}
+
+.mission__pillar-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.mission__pillar-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.mission__pillar-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+/* Quote */
+.mission__quote {
+  background: rgba(232,96,44,0.08);
+  border: 1px solid rgba(232,96,44,0.2);
+  border-radius: var(--radius);
+  padding: 40px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission__quote-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--orange);
+  border-radius: 2px 0 0 2px;
+}
+
+.mission__quote blockquote {
+  font-family: var(--font-body);
+  font-size: clamp(16px, 2.2vw, 21px);
+  font-style: italic;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.mission__quote-attr {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 20px;
+}
+
+.mission__tagline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.mission__tagline-dot {
+  color: var(--orange);
+}
+
+@media (max-width: 700px) {
+  .mission__pillars { grid-template-columns: 1fr; }
+  .mission__quote { padding: 28px 24px; }
+}

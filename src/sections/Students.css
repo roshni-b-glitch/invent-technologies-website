@@ -1,0 +1,225 @@
+/* src/sections/Students.css */
+
+.students {
+  padding: 100px 0;
+  background: var(--bg);
+}
+
+.students__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.students__header .section-sub {
+  margin: 12px auto 0;
+}
+
+/* ── Empty state ── */
+.students__empty {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--white);
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  padding: 56px 40px;
+}
+
+.students__empty-icon { font-size: 52px; margin-bottom: 16px; }
+
+.students__empty-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.students__empty-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.students__empty-desc code {
+  background: rgba(232,96,44,0.1);
+  color: var(--orange);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* ── Grid ── */
+.students__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* ── Card ── */
+.student-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: default;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1),
+              box-shadow 0.35s cubic-bezier(0.4,0,0.2,1),
+              border-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Non-featured hover only (no click/active state) ── */
+.student-card:not(.student-card--featured):hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.12);
+  border-color: rgba(232,96,44,0.3);
+}
+
+/* ── Featured card ── */
+.student-card--featured {
+  background: var(--orange);
+  border-color: transparent;
+  box-shadow: 0 16px 48px rgba(51,196,206,0.35);
+  transform: translateY(-10px) scale(1.02);
+}
+
+.student-card--featured:hover {
+  transform: translateY(-16px) scale(1.03);
+  box-shadow: 0 28px 64px rgba(51,196,206,0.45);
+}
+
+/* ── Photo ── */
+.student-card__photo-wrap {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255,255,255,0.85);
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  background: var(--bg);
+}
+
+.student-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.student-card__photo-fallback {
+  width: 100%;
+  height: 100%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ── Identity ── */
+.student-card__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.student-card--featured .student-card__name {
+  color: var(--white);
+}
+
+.student-card__placement {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.student-card--featured .student-card__placement {
+  color: rgba(255,255,255,0.8);
+}
+
+/* ── Big quote mark ── */
+.student-card__quote-icon {
+  font-family: Georgia, serif;
+  font-size: 64px;
+  line-height: 0.5;
+  color: var(--orange);
+  margin-top: 8px;
+  user-select: none;
+}
+
+.student-card--featured .student-card__quote-icon {
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── Testimonial ── */
+.student-card__testimonial {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #444;
+  flex: 1;
+}
+
+.student-card--featured .student-card__testimonial {
+  color: rgba(255,255,255,0.92);
+}
+
+/* ── Course tag ── */
+.student-card__course {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(232,96,44,0.1);
+  color: var(--orange);
+}
+
+.student-card--featured .student-card__course {
+  background: rgba(255,255,255,0.2);
+  color: var(--white);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .students__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .student-card--featured {
+    transform: none;
+  }
+
+  .student-card--featured:hover {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 560px) {
+  .students__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-card--featured {
+    transform: none;
+  }
+}

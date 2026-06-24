@@ -1,0 +1,97 @@
+/* ============================================================
+   GLOBAL STYLES – Invent Technologies
+   Color palette pulled from email template:
+     Primary Orange : #E8602C
+     Dark Navy      : #2E3440
+     Off-white bg   : #EDEAE5
+     Card bg        : #F7F5F2
+   ============================================================ */
+
+:root {
+  --orange: #E8602C;
+  --orange-light: #f07040;
+  --navy: #2E3440;
+  --navy-light: #3d4557;
+  --bg: #EDEAE5;
+  --card-bg: #F7F5F2;
+  --white: #ffffff;
+  --text: #2E3440;
+  --text-muted: #6b7280;
+  --border: #ddd8d0;
+
+  --font-display: 'Rajdhani', Arial, sans-serif;
+  --font-body: 'Nunito', Arial, sans-serif;
+
+  --radius: 6px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.10);
+  --shadow-hover: 0 16px 48px rgba(0,0,0,0.16);
+
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+a { text-decoration: none; color: inherit; }
+
+/* ── Utility ── */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+}
+
+.section-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin-top: 12px;
+  line-height: 1.75;
+}
+
+/* ── Scroll-reveal base ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
